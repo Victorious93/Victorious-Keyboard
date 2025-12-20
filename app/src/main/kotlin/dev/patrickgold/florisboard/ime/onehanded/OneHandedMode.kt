@@ -15,11 +15,11 @@
  */
 
 package dev.patrickgold.florisboard.ime.onehanded
-
-/**
- * Static object which contains all possible one-handed mode strings.
- */
-enum class OneHandedMode {
-    START,
-    END;
-}
+//
+///**
+// * Static object which contains all possible one-handed mode strings.
+// */
+//enum class OneHandedMode {
+//    START,
+//    END;
+//}

@@ -14,66 +14,21 @@
  * limitations under the License.
  */
 
-@file:UseSerializers(DpSizeSerializer::class)
-
 package dev.patrickgold.florisboard.ime.window
 
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
-import kotlinx.serialization.Serializable
-import kotlinx.serialization.UseSerializers
-import org.florisboard.lib.compose.DpSizeSerializer
-
-@Serializable
 sealed interface ImeWindowSpec {
-    val rowHeight: Dp
+    val props: ImeWindowProps
+    val rootInsets: ImeInsets
 
-    @Serializable
     data class Fixed(
-        override val rowHeight: Dp,
-        val paddingLeft: Dp,
-        val paddingRight: Dp,
-        val paddingBottom: Dp,
-    ) : ImeWindowSpec {
-        companion object {
-            val DefaultNormal = Fixed(
-                rowHeight = DefaultRowHeight,
-                paddingLeft = 0.dp,
-                paddingRight = 0.dp,
-                paddingBottom = 0.dp,
-            )
-            val DefaultCompact = Fixed(
-                rowHeight = DefaultRowHeight * 0.8f,
-                paddingLeft = DefaultCompactOffset,
-                paddingRight = 0.dp,
-                paddingBottom = (DefaultRowHeight * 4.7f) * 0.2f,
-            )
-        }
-    }
+        val mode: ImeWindowMode.Fixed,
+        override val props: ImeWindowProps.Fixed,
+        override val rootInsets: ImeInsets,
+    ) : ImeWindowSpec
 
-    @Serializable
     data class Floating(
-        override val rowHeight: Dp,
-        val width: Dp,
-        val offsetLeft: Dp,
-        val offsetBottom: Dp,
-    ) : ImeWindowSpec {
-        companion object {
-            val DefaultFloating = Floating(
-                rowHeight = DefaultRowHeight * 0.8f,
-                width = 350.dp,
-                offsetLeft = 30.dp,
-                offsetBottom = 30.dp
-            )
-        }
-    }
-
-    companion object {
-        private val DefaultRowHeight = 55.dp
-        private val DefaultCompactOffset = 70.dp
-
-        const val KeyboardHeightFactor = 4.7f
-
-        val MinKeyboardWidth = 300.dp
-    }
+        val mode: ImeWindowMode.Floating,
+        override val props: ImeWindowProps.Floating,
+        override val rootInsets: ImeInsets,
+    ) : ImeWindowSpec
 }

@@ -97,6 +97,8 @@ android {
                     "-DLLAMA_OPENSSL=OFF",
                     "-DCMAKE_BUILD_TYPE=Release",
                 )
+                // Optional local copy of the pinned llama.cpp tarball (its SHA-256 is still verified by CMake).
+                providers.gradleProperty("llamaCppArchive").orNull?.let { arguments += "-DLLAMA_CPP_ARCHIVE=$it" }
                 cppFlags += "-fexceptions"
             }
         }

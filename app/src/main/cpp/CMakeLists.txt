@@ -27,9 +27,18 @@ set(LLAMA_BUILD_NUMBER 11624 CACHE STRING "" FORCE)
 set(LLAMA_BUILD_COMMIT "b11624" CACHE STRING "" FORCE)
 
 include(FetchContent)
+# Optional: a local copy of the SAME tarball (-PllamaCppArchive=/path/b11624.tar.gz in Gradle). The SHA-256 below is still
+# enforced, so a wrong or tampered file fails the build. For machines whose network refuses GitHub archive downloads;
+# BUILD.md shows how to produce a byte-identical archive with `git archive | gzip -n -6`.
+set(LLAMA_CPP_ARCHIVE "" CACHE FILEPATH "Local llama.cpp b11624 tar.gz (hash is still verified)")
+if(LLAMA_CPP_ARCHIVE)
+    set(LLAMA_CPP_URL "${LLAMA_CPP_ARCHIVE}")
+else()
+    set(LLAMA_CPP_URL https://github.com/ggml-org/llama.cpp/archive/refs/tags/b11624.tar.gz)
+endif()
 FetchContent_Declare(
     llama_cpp
-    URL https://github.com/ggml-org/llama.cpp/archive/refs/tags/b11624.tar.gz
+    URL ${LLAMA_CPP_URL}
     URL_HASH SHA256=9a44be53ab3c76ab958131e8d9f2e14ab1e885cf1841afdcd77ca936c066249f
 )
 FetchContent_MakeAvailable(llama_cpp)

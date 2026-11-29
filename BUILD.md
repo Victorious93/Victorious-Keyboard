@@ -21,6 +21,16 @@ sdkmanager "platforms;android-36" "build-tools;35.0.0" "ndk;27.2.12479018" "cmak
 echo "sdk.dir=$ANDROID_HOME" > local.properties   # git-ignored
 ```
 
+## Building where GitHub archive downloads are blocked
+`app/src/main/cpp/CMakeLists.txt` downloads llama.cpp b11624 from a GitHub archive URL pinned by SHA-256. If your network refuses that URL but allows `git`, make the byte-identical archive and pass it in; CMake still enforces the same SHA-256:
+```sh
+git clone --depth 1 --branch b11624 https://github.com/ggml-org/llama.cpp.git llama.cpp-src
+(cd llama.cpp-src && git archive --format=tar --prefix=llama.cpp-b11624/ HEAD | gzip -n -6 > ../llama.cpp-b11624.tar.gz)
+sha256sum llama.cpp-b11624.tar.gz   # must be 9a44be53ab3c76ab958131e8d9f2e14ab1e885cf1841afdcd77ca936c066249f
+./gradlew assembleDebug -PllamaCppArchive=$PWD/llama.cpp-b11624.tar.gz
+```
+Verified 2026-11-22: that hash matched, and `assembleDebug` produced an APK with `libvictorious_llama.so` for arm64-v8a and x86_64.
+
 ## Commands
 
 ```sh

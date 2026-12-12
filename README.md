@@ -188,7 +188,7 @@ Follow the [Code of Conduct](CODE_OF_CONDUCT.md). Report vulnerabilities via [SE
 
 ## Victorious fleet
 
-Victorious Keyboard is part of the [Victorious Framework](https://victorious-framework.pages.dev), a family of Android and PC tools by Don Victor. **It works standalone; fleet integrations are optional.** Related: [droidcommand-AI](https://github.com/Victorious93/droidcommand-AI) (fleet controller), [File-Manager](https://github.com/Victorious93/File-Manager), [VictorSuite](https://github.com/Victorious93/VictorSuite). The roster is in [victorious-fleet](https://github.com/Victorious93/victorious-fleet) and live status is in [fleet-manifest](https://github.com/Victorious93/fleet-manifest).
+Victorious Keyboard is part of the [Victorious Framework](https://victorious-framework.pages.dev), a family of Android and PC tools by Don Victor. **It works standalone; fleet integrations are optional.** Related: [droidcommand-AI](https://github.com/Victorious93/droidcommand-AI) (fleet controller), [File-Manager](https://github.com/Victorious93/VictorFiles), [VictorSuite](https://github.com/Victorious93/VictorSuite). The roster is in [victorious-fleet](https://github.com/Victorious93/victorious-fleet) and live status is in [fleet-manifest](https://github.com/Victorious93/fleet-manifest).
 
 
 ## Licence

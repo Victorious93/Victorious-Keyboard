@@ -115,7 +115,7 @@ Gotcha: the `{name}` formatter used to loop forever on values containing their o
 `upstream` remote = `https://github.com/florisboard/florisboard.git`; baseline `0ea0481c40616b0fd6eb4cd09c57521181b9a4b6`
 (tag `v0.6.0-alpha02`). Upstream's AI policy forbids AI-written contributions *to upstream*; do not prepare patches for it.
 
-## Don's standing rules (apply to every change)
+## Victorious's standing rules (apply to every change)
 - Work on a branch and open a PR. Never push to `main`.
 - Never merge a PR, and never ask to merge one, until every test/check on the PR passes. Once they pass on the current head, merging is authorized (owner, 2026-10-24); see the Working method.
 - Never commit secrets (API keys, tokens, keystore passwords, `.env` files, credentials).

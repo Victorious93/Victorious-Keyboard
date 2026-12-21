@@ -59,7 +59,7 @@ class WordPredictorTest : FunSpec({
     }
 
     test("a period glued to a word does not auto-commit a dictionary word") {
-        // Don: typing word. and then more characters produced word.<some word> with no space.
+        // Victorious: typing word. and then more characters produced word.<some word> with no space.
         // "word." is one edit from "word" and "words", so the period was arming an autocorrect.
         val lexicon = mapOf(
             "word" to 241,

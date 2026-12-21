@@ -84,7 +84,7 @@ provably isolated from key handling.
 | # | Decision | Reason |
 |---|---|---|
 | D1 | Base = FlorisBoard `v0.6.0-alpha02`, merged with history | `AUDIT.md` §2 |
-| D2 | Kotlin namespace is `com.victorious.keyboard`. `applicationId` stays `com.victorious.keyboard` (debug `.debug`, bench `.bench`) | Don approved the rename after pull request #55. Preference keys, the dictionary file, extension ids, and fleet action strings stay. The IME, spell checker, screenshot helper, and launcher alias keep their previous component names |
+| D2 | Kotlin namespace is `com.victorious.keyboard`. `applicationId` stays `com.victorious.keyboard` (debug `.debug`, bench `.bench`) | Victorious approved the rename after pull request #55. Preference keys, the dictionary file, extension ids, and fleet action strings stay. The IME, spell checker, screenshot helper, and launcher alias keep their previous component names |
 | D3 | Remove `:lib:native` | `AUDIT.md` R5 |
 | D4 | No new Gradle modules yet | §1 |
 | D5 | Crypto for backups: JCE only — `AES-256-GCM` with a key from `PBKDF2WithHmacSHA256`, per-file random salt and nonce | No new dependency; widely reviewed primitives; available on API 26. (Argon2 is stronger against GPUs but needs a native/3rd-party lib; revisit in P9) |

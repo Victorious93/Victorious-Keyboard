@@ -91,7 +91,7 @@ class ExtensionRebrandTest : FunSpec({
         source shouldContain ExtensionIds.LAYOUTS
     }
 
-    test("the Chinese pack sends readers to Don's repository") {
+    test("the Chinese pack sends readers to Victorious's repository") {
         val text = File(
             "src/main/assets/ime/languagepack/org.florisboard.hanshapebasedbasicpack/extension.json",
         ).readText()

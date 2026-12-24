@@ -31,6 +31,7 @@ import androidx.compose.material.icons.filled.SmartButton
 import androidx.compose.material.icons.filled.Spellcheck
 import androidx.compose.material.icons.filled.Update
 import androidx.compose.material.icons.outlined.Archive
+import androidx.compose.material.icons.outlined.Bluetooth
 import androidx.compose.material.icons.outlined.Build
 import androidx.compose.material.icons.automirrored.outlined.HelpOutline
 import androidx.compose.material.icons.outlined.Info
@@ -138,6 +139,12 @@ fun HomeScreen() = FlorisScreen {
                 title = stringRes(R.string.pc_mic_title),
                 summary = stringRes(R.string.pc_mic_summary),
                 onClick = { com.victorious.keyboard.phonemic.PhoneMicActivity.launch(context) },
+            )
+            Preference(
+                icon = Icons.Outlined.Bluetooth,
+                title = stringRes(R.string.bt_keyboard_title),
+                summary = stringRes(R.string.bt_keyboard_summary),
+                onClick = { navController.navigate(Routes.Settings.BluetoothKeyboard) },
             )
             Preference(
                 icon = Icons.Outlined.Keyboard,

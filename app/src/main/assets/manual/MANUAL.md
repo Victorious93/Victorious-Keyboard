@@ -382,6 +382,10 @@ The privacy mode in this keyboard is Incognito.
 4. Settings → Keyboard → Incognito indicator chooses how the keyboard shows that it is on.
 5. Password boxes are a separate protection. Suggestions, snippet expansion, slash commands, fleet actions, and learning stay off there whether or not Incognito is on.
 
+### Bluetooth keyboard and mouse
+
+Open **Settings → Tools → Bluetooth keyboard and mouse** to use your phone as a keyboard and touchpad for a PC or another phone. No root, no cable and no app on the other device. Tap Start and allow Nearby devices. To pair a new device, tap **Make phone visible**, then pick this phone in that device's Bluetooth settings; a device you paired before can connect from its own settings or from the list on the screen. Use a US English layout on the other device. It needs Android 9 or newer, and some phone makers switch this Bluetooth feature off; the screen tells you if yours did. Stop, leave the screen, rotate or lock the phone to end the session. **Experimental: not tested on a phone yet.** See `docs/BLUETOOTH_KEYBOARD_MOUSE.md` in the repository.
+
 ### USB keyboard and mouse
 
 Open **Settings → Tools → USB keyboard and mouse**. Connect your phone to the PC with a USB data cable, use a US English layout on the PC, tap Start and grant root. The phone needs ConfigFS and kernel USB HID gadget support; root alone is insufficient. No desktop app or network is used. **Experimental: physical hardware has not been tested.**

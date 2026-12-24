@@ -21,6 +21,16 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE"/>
     <uses-feature android:name="android.hardware.microphone" android:required="false"/>
 
+    <!-- Bluetooth keyboard and mouse (Settings -> Tools; owner request 2026-12-24): the phone registers as a Bluetooth HID
+          keyboard and mouse only while that screen is open and the user has tapped Start. CONNECT registers the HID app and
+          sends reports to the connected host; ADVERTISE is for Android's own "make this phone visible" prompt. No SCAN: this
+          app never searches for devices, the host pairs from its own settings. BLUETOOTH is the install-time permission the
+          same calls need on Android 9-11. See docs/BLUETOOTH_KEYBOARD_MOUSE.md. -->
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE"/>
+    <uses-feature android:name="android.hardware.bluetooth" android:required="false"/>
+
     <!-- Android 11+ only: Define that FlorisBoard requests to see all apps that
           ship with an IME or Spell Check service. This is used to guide the user
           in the Settings Ui why FlorisBoard may not be working.
@@ -62,6 +72,11 @@
         android:supportsRtl="true"
         android:theme="@style/FlorisAppTheme"
         tools:targetApi="tiramisu">
+
+        <!-- Read by VictorLaunch's "PC keyboard & mouse" widget: when present, it opens ui://florisboard/settings/bluetooth-keyboard
+              instead of the USB screen. A plain feature flag; it grants nothing. -->
+        <meta-data android:name="com.victorious.keyboard.feature.BLUETOOTH_HID" android:value="true"/>
+
 
         <!-- Allow app to be profiled for benchmarking and baseline profile generation -->
         <profileable android:shell="true"/>

@@ -21,7 +21,7 @@ class UsbKeyboardController(
     private val connect: (String, () -> Boolean) -> RootUsbTransport = { helper, active ->
         RootUsbTransport.connect(helper, stillActive = active)
     },
-) {
+) : HidInputSink {
     enum class Phase { IDLE, STARTING, ACTIVE, SENDING, STOPPING, ERROR }
     data class State(val phase: Phase = Phase.IDLE, val error: String? = null)
     private val mutableState = MutableStateFlow(State())
@@ -62,19 +62,19 @@ class UsbKeyboardController(
      * Returns true only when the whole draft was validated AND handed to the helper. False means nothing was
      * sent (unsupported character, or no active session), so the caller must keep the draft.
      */
-    fun sendText(text: String): Boolean {
+    override fun sendText(text: String): Boolean {
         val reports = try { UsbHidKeyboard.text(text) } catch (_: IllegalArgumentException) { return false }
         return send(reports.map { byteArrayOf(1) + it })
     }
 
-    fun key(key: UsbKey, modifiers: Int = 0) = send(UsbHidKeyboard.stroke(key, modifiers).map { byteArrayOf(1) + it })
-    fun modifierTap(modifiers: Int) = send(UsbHidKeyboard.modifierTap(modifiers).map { byteArrayOf(1) + it })
-    fun chord(key: Char, modifiers: Int) = send(UsbHidKeyboard.chord(key, modifiers).map { byteArrayOf(1) + it })
-    fun release() = send(listOf(byteArrayOf(1) + UsbHidKeyboard.release(), UsbHidMouse.report()))
-    fun click(button: Int) = send(UsbHidMouse.click(button))
+    override fun key(key: UsbKey, modifiers: Int) = send(UsbHidKeyboard.stroke(key, modifiers).map { byteArrayOf(1) + it })
+    override fun modifierTap(modifiers: Int) = send(UsbHidKeyboard.modifierTap(modifiers).map { byteArrayOf(1) + it })
+    override fun chord(key: Char, modifiers: Int) = send(UsbHidKeyboard.chord(key, modifiers).map { byteArrayOf(1) + it })
+    override fun release() = send(listOf(byteArrayOf(1) + UsbHidKeyboard.release(), UsbHidMouse.report()))
+    override fun click(button: Int) = send(UsbHidMouse.click(button))
 
     /** Coalesce pointer input while the helper is busy, instead of queuing unbounded gesture events. */
-    fun move(dx: Int = 0, dy: Int = 0, wheel: Int = 0) {
+    override fun move(dx: Int, dy: Int, wheel: Int) {
         if (mutableState.value.phase != Phase.ACTIVE) return
         pendingX.updateAndGet { (it + dx.coerceIn(-4096, 4096)).coerceIn(-4096, 4096) }
         pendingY.updateAndGet { (it + dy.coerceIn(-4096, 4096)).coerceIn(-4096, 4096) }

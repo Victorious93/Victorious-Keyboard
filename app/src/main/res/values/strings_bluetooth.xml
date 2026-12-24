@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="bt_keyboard_title">Bluetooth keyboard and mouse</string>
+    <string name="bt_keyboard_summary">Use this phone as a keyboard and touchpad for a PC or another phone (no root or cable)</string>
+    <string name="bt_keyboard_intro">Your phone acts as a Bluetooth keyboard and mouse. No root, cable or app on the other device is needed. Use the US English keyboard layout on the PC or phone you control. Needs Android 9 or newer, and a phone maker that left Android\'s Bluetooth keyboard support switched on.</string>
+    <string name="bt_keyboard_idle">Bluetooth keyboard is off. Support is checked when you start.</string>
+    <string name="bt_keyboard_starting">Starting the Bluetooth keyboard…</string>
+    <string name="bt_keyboard_waiting">Ready. To pair a new PC or phone, tap Make phone visible, then pick this phone in that device\'s Bluetooth settings. A device you paired before can connect from its own Bluetooth settings or from the list below.</string>
+    <string name="bt_keyboard_connecting">Connecting…</string>
+    <string name="bt_keyboard_connected_to">Connected to:</string>
+    <string name="bt_keyboard_connected_help">Select a text field on that device before sending.</string>
+    <string name="bt_keyboard_sending">Sending keys…</string>
+    <string name="bt_keyboard_stopping">Stopping…</string>
+    <string name="bt_keyboard_too_old">This phone cannot act as a Bluetooth keyboard: it needs Android 9 or newer.</string>
+    <string name="bt_keyboard_unsupported">This phone cannot act as a Bluetooth keyboard. Some phone makers switch off this Bluetooth feature. On a rooted phone the USB mode may still work.</string>
+    <string name="bt_keyboard_no_bluetooth">This phone has no Bluetooth.</string>
+    <string name="bt_keyboard_off">Bluetooth is off. Turn it on, then start again.</string>
+    <string name="bt_keyboard_permission">The Nearby devices permission was not granted. Allow it for Victorious Keyboard in Android settings, then start again.</string>
+    <string name="bt_keyboard_register_failed">Android did not accept the Bluetooth keyboard. Another app may already be acting as a Bluetooth keyboard. Stop it, then start again.</string>
+    <string name="bt_keyboard_taken">Another app took over the Bluetooth keyboard role, so this session ended.</string>
+    <string name="bt_keyboard_connect_failed">That device did not connect. Check that it is on and nearby. If it still fails, remove the pairing on both devices and pair again.</string>
+    <string name="bt_keyboard_send_failed">The last keys or clicks may not have reached the device. Check there before sending again. Nothing is resent automatically.</string>
+    <string name="bt_keyboard_error">The Bluetooth keyboard stopped. Start again to reconnect.</string>
+    <string name="bt_keyboard_start">Start Bluetooth keyboard</string>
+    <string name="bt_keyboard_stop">Stop</string>
+    <string name="bt_keyboard_confirm">Your phone will register as a Bluetooth keyboard and mouse. The first time, Android asks for the Nearby devices permission. Only what you type or tap on this screen is sent, and only to the device that connects. Leaving this screen, rotating or locking the phone ends the session. This is experimental and has not been tested on a phone yet.</string>
+    <string name="bt_keyboard_make_visible">Make phone visible (2 min)</string>
+    <string name="bt_keyboard_turn_on">Turn on Bluetooth</string>
+    <string name="bt_keyboard_paired">Paired devices</string>
+    <string name="bt_keyboard_paired_none">No paired devices yet. Make the phone visible and pair from the other device.</string>
+    <string name="bt_keyboard_connect">Connect</string>
+    <string name="bt_keyboard_use_usb">Use USB mode instead (root and cable)</string>
+</resources>

@@ -1,5 +1,11 @@
 # Testing
 
+## Bluetooth keyboard and mouse — 2026-12-24
+
+- New tests: `BluetoothHidControllerTest` (13, fake link) and `BluetoothHidReportsTest` (9: descriptor bytes equal the USB helper's, declared report sizes, payload checks, manifest permission set and feature flag, no IME/clipboard/logging in the Bluetooth code).
+- Run here: the pure-Kotlin core (`ime/usb` and `ime/bthid` without the Android shell) compiled with the Gradle distribution's Kotlin 2.0.21 compiler, and a small hand-written harness covering the main controller paths passed. The kotest suites, Android compilation, lint and the APK were left to CI: this sandbox has no Android SDK (dl.google.com is not reachable from here).
+- **Not run:** any phone, emulator or Bluetooth host. Phone checklist: `docs/BLUETOOTH_KEYBOARD_MOUSE.md`, Validation.
+
 ## USB keyboard and mouse and keyboard-rendering fixes — 2026-11-12
 
 Run on this branch (JDK 21, Gradle 9.2.0, SDK 36; Maven Central 429 worked around with the documented mirror init script):

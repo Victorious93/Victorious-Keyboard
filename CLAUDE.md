@@ -8,6 +8,10 @@ developer/terminal modes, snippets, offline suggestions, opt-in AI tools. Read `
 
 Feature branch adds a visible-screen-only USB HID keyboard/touchpad with root, ConfigFS and kernel checks, no IME hook or network. Read `docs/USB_KEYBOARD_MOUSE.md` and the new TESTING.md entry. The helper temporarily swaps gadgets; preserve bounded writes, report validation, EOF/TERM cleanup and canceled-start handshake. Physical hardware unverified. This work does not advance the numbered phase queue.
 
+## Bluetooth keyboard and mouse (owner request, 2026-12-24)
+
+`ime/bthid` (pure-Kotlin `BluetoothHidController` + `AndroidBluetoothHidLink` shell, API 28+) and `app/settings/bluetooth`. Shares the USB key mapping, report formats and `HidInputPanel` through `HidInputSink`; keep the descriptor identical to the USB helper's (a test compares them). Permissions are exactly `BLUETOOTH_CONNECT`, `BLUETOOTH_ADVERTISE` and `BLUETOOTH` (maxSdk 30): no scan, location or admin. Manifest flag `com.victorious.keyboard.feature.BLUETOOTH_HID` is read by VictorLaunch's widget. Not run on a phone. Read `docs/BLUETOOTH_KEYBOARD_MOUSE.md`.
+
 ## Current phase
 **Phases 0–1 done; Phase 3 implemented but not device-validated; Phase 4 core JVM-tested, wiring + developer-row UI compiled but never rendered/run; Phase 5 core (snippets) JVM-tested, Android shell (store, expansion on space and opt-in Enter/Tab, settings screen, in-keyboard picker) compiled but never run; operating modes (Standard/Developer/Termux) core tested, wiring compiled but never run. UI pass (tabbed tools panel,
 one terminal-row decision, theme-following panels, regrouped Settings Home) merged (PR #29), JVM-tested where pure,

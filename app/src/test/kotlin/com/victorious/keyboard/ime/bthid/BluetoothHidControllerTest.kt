@@ -108,7 +108,7 @@ class BluetoothHidControllerTest : FunSpec({
         val link = FakeLink()
         val (controller, _) = connectedController(link)
         var second: Boolean? = null
-        link.onSend = { if (second == null) second = controller.key(UsbKey.B) }
+        link.onSend = { if (second == null) second = controller.key(UsbKey.C) }
         controller.key(UsbKey.A) shouldBe true
         second shouldBe false
         link.sent.size shouldBe 2

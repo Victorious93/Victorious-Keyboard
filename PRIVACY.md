@@ -66,6 +66,10 @@ other apps, no sale or sharing of data.
 This project is derived from FlorisBoard. Its privacy policy (<https://florisboard.org/legal/privacy/>) describes the
 upstream project, not this one.
 
+## Optional Bluetooth keyboard and mouse
+
+When you start the Bluetooth keyboard and mouse screen, the phone registers as a Bluetooth keyboard and mouse until you stop or leave the screen. Only the draft, key buttons and touchpad input on that screen are sent, and only to the Bluetooth device that connects. No normal IME typing, password field or clipboard content is captured for it, nothing is logged or saved, and there is no internet use or background start. Paired device names are shown on the screen and not stored by the app. It uses `BLUETOOTH_CONNECT` and `BLUETOOTH_ADVERTISE` (Android 12+) or `BLUETOOTH` (Android 9–11), and never scans for devices or asks for location. See `docs/BLUETOOTH_KEYBOARD_MOUSE.md`.
+
 ## Optional USB keyboard and mouse
 
 When you explicitly start the USB keyboard and mouse screen, its draft, key-button and touchpad input is sent to the PC attached by USB. No normal IME typing or clipboard content is captured for USB, and there is no network transmission, logging, background start or saved draft. The memory-only draft is cleared on submission and backgrounding. Stop or leave the screen to end the session and restore USB. This feature requires owner-granted root access and a compatible kernel. See `docs/USB_KEYBOARD_MOUSE.md`.

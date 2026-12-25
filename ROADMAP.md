@@ -165,3 +165,10 @@ phase numbers. Where its topics land in this repository's plan:
 
 Nothing from the brief beyond what is listed in `FEATURES.md` exists in this repository. The owner confirmed that this
 repository (Victorious Keyboard) is the target; the "VictorKeys" name in the brief is not a rename.
+
+## Victorious Continuity
+
+Planned under the [shared fleet roadmap](https://github.com/Victorious93/fleet-manifest/blob/main/ROADMAP.md#victorious-continuity). Phase numbers follow the fleet plan.
+
+- [ ] **Phase 2.** Offer a deliberate share or paste action for a selected text clip or image through DroidCommand. Show the peer and direction. Use VictorFiles for scoped image access. Keep background clipboard collection off and exclude password fields, sensitive clips and one-time codes.
+- [ ] Verify expired image access fails, unsupported editors get a clear fallback, incoming clips never echo back and revocation clears pending offers without touching local typing.

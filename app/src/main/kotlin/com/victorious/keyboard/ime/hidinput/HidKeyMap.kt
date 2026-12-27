@@ -113,6 +113,7 @@ object HidKeyMap {
     const val META_META_RIGHT = 0x00040000
 
     const val KEYCODE_0 = 7
+    const val KEYCODE_1 = 8
     const val KEYCODE_A = 29
     const val KEYCODE_COMMA = 55
     const val KEYCODE_PERIOD = 56

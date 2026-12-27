@@ -13,7 +13,7 @@ VictorLaunch's home-screen trackpad can drive a PC through this keyboard's USB H
 | Certificate | SHA-256 must match the VictorLaunch pin already used for the fleet theme (`FleetThemeContract.PROVIDER_CERT_SHA256`). A matching package with any other certificate is refused. |
 | Toggle | Settings → Tools → Fleet link → **Let VictorLaunch control the mouse**. Off by default. |
 
-The existing hub bridge only checks that a certificate exists. This service compares the digest.
+The existing hub bridge only checks that a certificate exists. This service compares the digest. The keyboard queries VictorLaunch's bridge action and the HOME category so it can read that certificate on Android 11 and newer. The manifest does not name the package.
 
 ## Messages
 

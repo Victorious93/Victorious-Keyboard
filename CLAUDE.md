@@ -124,3 +124,12 @@ Gotcha: the `{name}` formatter used to loop forever on values containing their o
 - Never merge a PR, and never ask to merge one, until every test/check on the PR passes. Once they pass on the current head, merging is authorized (owner, 2026-10-24); see the Working method.
 - Never commit secrets (API keys, tokens, keystore passwords, `.env` files, credentials).
 - Don't claim something works unless it was actually tested; say what was and wasn't run.
+
+## Standing documentation rule
+
+Whenever you add a feature, add new code, or merge a PR that changes behavior in this repo, you MUST:
+
+1. Update this repo's README to mirror the change, so a reader knows what the project does now.
+2. Record the change for the Fleet Guide handbook (the offline fleet to-do manual maintained by the Fleet Guide bot), so the handbook stays current.
+
+Shared fleet standard: [victorious-fleet CLAUDE.md](https://github.com/Victorious93/victorious-fleet/blob/main/CLAUDE.md) and [fleet-manifest ROADMAP.md](https://github.com/Victorious93/fleet-manifest/blob/main/ROADMAP.md).

@@ -240,3 +240,7 @@ VictorLaunch is the only writer. This keyboard reads the current theme and never
 | Colors | `#RRGGBB` or `#AARRGGBB`. A bad hex, or a missing palette color, rejects the row. No color is invented. |
 
 The keyboard checks the provider package and the signing certificate before it trusts a row. The check uses the published pin above. A blank certificate or the placeholder `TBD` does not match. Unknown columns and unknown JSON keys are ignored. The theme is kept in memory only.
+
+## HID input
+
+VictorLaunch can drive a connected USB or Bluetooth HID link through `com.victorious.keyboard.action.HID_INPUT`. The same certificate pin is used. Packages `com.victorious.launch` and `com.victorious.launch.debug` are allowed. The switch **Let VictorLaunch control the mouse** starts off. See `docs/HID_INPUT.md`.

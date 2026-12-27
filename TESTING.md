@@ -1,5 +1,10 @@
 # Testing
 
+## HID input for VictorLaunch — 2026-12-27
+
+- New tests: `HidInputTest` (caller check, pin reuse, toggle off/on, each message type, no-link STATUS, rate limit, US key map, exported service and exact toggle label).
+- **Not run:** any phone, VictorLaunch bind, USB host, or Bluetooth host.
+
 ## Bluetooth keyboard and mouse — 2026-12-24
 
 - New tests: `BluetoothHidControllerTest` (13, fake link) and `BluetoothHidReportsTest` (9: descriptor bytes equal the USB helper's, declared report sizes, payload checks, manifest permission set and feature flag, no IME/clipboard/logging in the Bluetooth code).

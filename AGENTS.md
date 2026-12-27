@@ -84,6 +84,7 @@ Keep this section current: check off or remove items when they ship, and add new
 
 Running dated log. Newest at top. Add an entry every time a feature ships, new code lands, or a PR merges.
 
+- 2026-12-27 — Victorious: HID input service for VictorLaunch (`docs/HID_INPUT.md`, `versionCode` 154). Toggle off by default. Not run on a device. PR opened from `feat/hid-input-service`; not merged.
 - 2026-12-27 — Victorious: merged the earlier separate agent files (Claude tasks, ChatGPT tasks, and the shared handoff log) into this single AGENTS.md. The earlier handoff notes are kept below.
 
 ### Earlier handoff notes (from the former shared handoff log)

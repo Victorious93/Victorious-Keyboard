@@ -61,9 +61,10 @@ A helper acknowledgement means a kernel write succeeded, not that a particular a
 
 ## Privacy
 
-Off by default; no saved enable switch, remote bridge entry point, startup receiver, new permission,
+Off by default; no saved enable switch on this screen, startup receiver, new permission,
 network use or telemetry. Only explicit input on this screen is sent over the USB cable to the attached
-PC. The app does not capture normal IME typing, other apps, passwords or clipboard contents for USB.
+PC, unless **Let VictorLaunch control the mouse** is on and VictorLaunch is driving the connected link
+(`docs/HID_INPUT.md`). The app does not capture normal IME typing, other apps, passwords or clipboard contents for USB.
 The draft is memory-only, cleared after submission/backgrounding, and not included in backups.
 Neither typed text nor reports are logged. The privileged protocol accepts fixed-size octal HID reports,
 never shell commands or user-supplied paths.

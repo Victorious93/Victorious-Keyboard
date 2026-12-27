@@ -438,6 +438,11 @@ abstract class FlorisPreferenceModel : PreferenceModel() {
             key = "fleet__file_manager_seek",
             default = false,
         )
+        /** Lets VictorLaunch drive the PC through a connected USB or Bluetooth HID link. Off until the user turns it on. */
+        val victorLaunchMouse = boolean(
+            key = "fleet__victor_launch_mouse",
+            default = false,
+        )
     }
 
     val packs = Packs()

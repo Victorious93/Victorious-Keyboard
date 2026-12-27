@@ -74,6 +74,11 @@ fun FleetScreen() = FlorisScreen {
             title = stringRes(R.string.settings__fleet__file_manager_seek),
             summary = stringRes(R.string.settings__fleet__file_manager_seek_summary),
         )
+        SwitchPreference(
+            prefs.fleet.victorLaunchMouse,
+            title = stringRes(R.string.settings__fleet__victor_launch_mouse),
+            summary = stringRes(R.string.settings__fleet__victor_launch_mouse_summary),
+        )
         FileManagerApproval()
         FlorisInfoCard(text = stringRes(R.string.settings__fleet__info))
         Preference(

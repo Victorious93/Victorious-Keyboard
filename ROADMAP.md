@@ -10,6 +10,10 @@ Upstream's own roadmap is preserved at `docs/upstream/ROADMAP.md`.
 
 Implemented on a feature branch: Settings → Tools → USB keyboard and mouse, temporary root-managed HID, text/special keys, touchpad/clicks/scroll and restoration. Eleven shell-helper tests, the full JVM suite and lint pass (see TESTING.md). No APK was built here (llama.cpp download blocked) and nothing was run on a device or a physical USB link. See `docs/USB_KEYBOARD_MOUSE.md`. This owner-requested feature does not advance the numbered phase queue.
 
+## HID input for VictorLaunch (owner request, 2026-12-27)
+
+Exported bound Messenger `com.victorious.keyboard.action.HID_INPUT` so VictorLaunch can drive a connected USB or Bluetooth HID link. Caller check is package plus the fleet-theme certificate pin. Toggle **Let VictorLaunch control the mouse** is off by default. Core JVM-tested; the service and settings switch are compiled, **not run on a device**. See `docs/HID_INPUT.md`. This owner-requested feature does not advance the numbered phase queue.
+
 ## Bluetooth keyboard and mouse (owner request, 2026-12-24)
 
 Settings → Tools → Bluetooth keyboard and mouse: the phone acts as a Bluetooth HID keyboard and mouse for a PC or another phone, with no root and no cable, through Android's `BluetoothHidDevice` (Android 9+). It reuses the USB mode's key mapping, report formats and panel (`HidInputSink`, `HidInputPanel`). Phones whose maker disabled the HID device profile get a plain message. New permissions: `BLUETOOTH_CONNECT`, `BLUETOOTH_ADVERTISE`, and `BLUETOOTH` up to Android 11; no scan or location permission. Core JVM-tested; the Android shell and the screen are compiled, **not run on a phone or with any Bluetooth host**. See `docs/BLUETOOTH_KEYBOARD_MOUSE.md`. This owner-requested feature does not advance the numbered phase queue.

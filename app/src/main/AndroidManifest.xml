@@ -56,6 +56,8 @@
         <!-- VictorLaunch's theme provider. The keyboard only reads it. The app does not have to be installed.
              The authority query makes that package visible. There is no package list. -->
         <provider android:authorities="com.victorious.launch.theme"/>
+        <!-- VictorLaunch debug is a separate package. The HID input caller check reads its signing certificate. -->
+        <package android:name="com.victorious.launch.debug"/>
     </queries>
 
     <application
@@ -126,6 +128,16 @@
             android:exported="true">
             <intent-filter>
                 <action android:name="com.victorious.keyboard.action.BRIDGE"/>
+            </intent-filter>
+        </service>
+
+        <!-- VictorLaunch HID input. No signature permission. The caller check is package plus certificate pin.
+             The toggle stays off until the user enables it. -->
+        <service
+            android:name="com.victorious.keyboard.hidinput.HidInputService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.victorious.keyboard.action.HID_INPUT"/>
             </intent-filter>
         </service>
 

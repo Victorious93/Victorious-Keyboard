@@ -384,7 +384,7 @@ The privacy mode in this keyboard is Incognito.
 
 ### Bluetooth keyboard and mouse
 
-Open **Settings → Tools → Bluetooth keyboard and mouse** to use your phone as a keyboard and touchpad for a PC or another phone. No root, no cable and no app on the other device. Tap Start and allow Nearby devices. To pair a new device, tap **Make phone visible**, then pick this phone in that device's Bluetooth settings; a device you paired before can connect from its own settings or from the list on the screen. Use a US English layout on the other device. It needs Android 9 or newer, and some phone makers switch this Bluetooth feature off; the screen tells you if yours did. Stop, leave the screen, rotate or lock the phone to end the session. **Experimental: not tested on a phone yet.** See `docs/BLUETOOTH_KEYBOARD_MOUSE.md` in the repository.
+Open **Settings → Tools → Bluetooth keyboard and mouse** to use your phone as a keyboard and touchpad for a PC or another phone. No root, no cable and no app on the other device. Tap Start and allow Nearby devices. To pair a new device, tap **Make phone visible**, then pick this phone in that device's Bluetooth settings; a device you paired before can connect from its own settings or from the list on the screen. Use a US English layout on the other device. It needs Android 9 or newer, and some phone makers switch this Bluetooth feature off; the screen tells you if yours did. Stop, leave the screen, rotate or lock the phone to end the session, unless **Let VictorLaunch control the mouse** is on. **Experimental: not tested on a phone yet.** See `docs/BLUETOOTH_KEYBOARD_MOUSE.md` in the repository.
 
 ### USB keyboard and mouse
 
@@ -392,7 +392,7 @@ Open **Settings → Tools → USB keyboard and mouse**. Connect your phone to th
 
 Type into the draft with your phone keyboard and tap Send text. Up to 256 ASCII characters are supported; emoji and accented letters are rejected before sending. Newlines press Enter on the PC. Buttons provide special keys, F1–F12 and common shortcut letters; modifiers apply to the next key button. Slide the touchpad to move, tap for left click, long-press for right click, or use the click buttons. Slide the scroll strip or use the scroll buttons. Drag-and-drop and two-finger gestures are not implemented. For shortcuts, select Ctrl, Shift, Alt or Super, enter one letter, digit or unshifted punctuation key and tap Send shortcut; Tap modifiers presses the selected modifiers alone (for example Super). Rotating the phone ends the session; start again afterwards.
 
-The session temporarily replaces file transfer, ADB and other USB functions. Tap Stop, leave the screen, background or lock the phone to release inputs and restore normal USB. If restoration cannot be confirmed, disconnect the cable and reboot the phone. If a send fails midway, inspect the PC before retrying; some keys may already have arrived. Only explicit input on this screen is sent, with no logging, persistent draft or capture of ordinary phone typing. See `docs/USB_KEYBOARD_MOUSE.md` in the repository for requirements and limitations.
+The session temporarily replaces file transfer, ADB and other USB functions. Tap Stop, leave the screen, background or lock the phone to release inputs and restore normal USB, unless **Let VictorLaunch control the mouse** is on. If restoration cannot be confirmed, disconnect the cable and reboot the phone. If a send fails midway, inspect the PC before retrying; some keys may already have arrived. Only explicit input on this screen is sent, with no logging, persistent draft or capture of ordinary phone typing. See `docs/USB_KEYBOARD_MOUSE.md` in the repository for requirements and limitations.
 
 ## Permissions
 
@@ -435,6 +435,8 @@ A settings backup is separate from that remote switch. Export keeps themes, layo
 File Manager seek, on the same screen, is separate from Hub status. It starts off. The debug build of Victorious File Manager is pinned to its published certificate. The release build has no published certificate yet, so it waits until you tap Approve, and it is never trusted automatically. The keyboard looks for the app when you open this screen. If it is not installed, media keys still work. The link is only for playback. It does not read what you type, the clipboard, or the Vault.
 
 VictorLaunch can set the keyboard colors. The keyboard only reads them. It asks when it starts, and again when VictorLaunch says the theme changed. The same colors show on the keyboard and in Settings. If VictorLaunch is not installed, the theme you already chose stays. If this keyboard is not allowed to read the theme, or the theme is not version 1, the keyboard uses its built-in black theme. The keyboard never sends a theme back. This does not use the internet.
+
+Let VictorLaunch control the mouse is on the same Fleet link screen. It starts off. Turn it on only if you want VictorLaunch's home-screen trackpad to move the PC pointer. First start USB keyboard and mouse, or Bluetooth keyboard and mouse, and wait until that link is connected. Then VictorLaunch can move, click, scroll, type, and press keys on that PC. Only VictorLaunch, signed with its published certificate, is allowed. If the switch is off, nothing is sent. If no USB or Bluetooth link is connected, nothing is sent. This does not use the internet.
 
 ## Troubleshooting
 

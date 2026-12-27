@@ -42,6 +42,8 @@ Open **Settings → Tools → Bluetooth keyboard and mouse** to use the phone as
 
 Open **Settings → Tools → USB keyboard and mouse** to type on your PC and use the phone as a touchpad over a USB data cable. Requires root and compatible USB HID gadget kernel support. Includes explicit text sending, special keys/modifiers, left/right/middle click and scrolling. Temporarily replaces other USB functions and attempts to restore them when the session ends. **Experimental; physical hardware not tested.** See [setup and limits](docs/USB_KEYBOARD_MOUSE.md).
 
+VictorLaunch can drive that same USB or Bluetooth link from its home-screen trackpad. Turn on **Settings → Tools → Fleet link → Let VictorLaunch control the mouse** (off by default). Only VictorLaunch with the pinned certificate is allowed. See [HID input](docs/HID_INPUT.md).
+
 ## Features
 
 Status key: ✅ **tested** (JVM unit tests) · 🟦 **built, not run** on a device · 🔹 **inherited** from FlorisBoard · ⬜ **planned**

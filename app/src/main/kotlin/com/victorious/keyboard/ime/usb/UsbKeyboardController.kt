@@ -36,6 +36,7 @@ class UsbKeyboardController(
     private val pendingX = AtomicInteger()
     private val pendingY = AtomicInteger()
     private val pendingWheel = AtomicInteger()
+    private val heldButtons = AtomicInteger()
 
     fun start() {
         if (restorationFailed || mutableState.value.phase !in listOf(Phase.IDLE, Phase.ERROR)) return
@@ -68,10 +69,19 @@ class UsbKeyboardController(
     }
 
     override fun key(key: UsbKey, modifiers: Int) = send(UsbHidKeyboard.stroke(key, modifiers).map { byteArrayOf(1) + it })
+    override fun usage(usage: Int, modifiers: Int): Boolean {
+        val reports = try { UsbHidKeyboard.strokeUsage(usage, modifiers) } catch (_: IllegalArgumentException) { return false }
+        return send(reports.map { byteArrayOf(1) + it })
+    }
     override fun modifierTap(modifiers: Int) = send(UsbHidKeyboard.modifierTap(modifiers).map { byteArrayOf(1) + it })
     override fun chord(key: Char, modifiers: Int) = send(UsbHidKeyboard.chord(key, modifiers).map { byteArrayOf(1) + it })
     override fun release() = send(listOf(byteArrayOf(1) + UsbHidKeyboard.release(), UsbHidMouse.report()))
     override fun click(button: Int) = send(UsbHidMouse.click(button))
+    override fun buttons(mask: Int): Boolean {
+        if (mask !in 0..7) return false
+        heldButtons.set(mask)
+        return send(listOf(UsbHidMouse.report(buttons = mask)))
+    }
 
     /** Coalesce pointer input while the helper is busy, instead of queuing unbounded gesture events. */
     override fun move(dx: Int, dy: Int, wheel: Int) {
@@ -93,7 +103,7 @@ class UsbKeyboardController(
                         val y = pendingY.getAndUpdate { it - it.coerceIn(-127, 127) }.coerceIn(-127, 127)
                         val wheel = pendingWheel.getAndUpdate { it - it.coerceIn(-127, 127) }.coerceIn(-127, 127)
                         if (x == 0 && y == 0 && wheel == 0) break
-                        transport?.send(listOf(UsbHidMouse.report(x, y, wheel))) { generation.get() == session }
+                        transport?.send(listOf(UsbHidMouse.report(x, y, wheel, heldButtons.get()))) { generation.get() == session }
                     }
                 }
             } catch (error: Exception) {
@@ -123,6 +133,7 @@ class UsbKeyboardController(
         pendingX.set(0)
         pendingY.set(0)
         pendingWheel.set(0)
+        if (reports.any { it.size == 5 && it[0] == 2.toByte() && it[1] == 0.toByte() }) heldButtons.set(0)
         scope.launch {
             lock.withLock {
                 if (generation.get() != session) return@withLock
@@ -157,6 +168,7 @@ class UsbKeyboardController(
         pendingX.set(0)
         pendingY.set(0)
         pendingWheel.set(0)
+        heldButtons.set(0)
         val connected = transport
         transport = null
         if (runCatching { connected?.close() }.isFailure) restorationFailed = true

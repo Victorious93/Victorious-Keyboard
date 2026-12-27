@@ -42,6 +42,7 @@ class BluetoothHidController(
     private val pendingX = AtomicInteger()
     private val pendingY = AtomicInteger()
     private val pendingWheel = AtomicInteger()
+    private val heldButtons = AtomicInteger()
 
     private val phase get() = mutableState.value.phase
 
@@ -91,6 +92,11 @@ class BluetoothHidController(
     override fun key(key: UsbKey, modifiers: Int) =
         send(UsbHidKeyboard.stroke(key, modifiers).map(BluetoothHidReports::keyboard))
 
+    override fun usage(usage: Int, modifiers: Int): Boolean {
+        val payloads = try { UsbHidKeyboard.strokeUsage(usage, modifiers) } catch (_: IllegalArgumentException) { return false }
+        return send(payloads.map(BluetoothHidReports::keyboard))
+    }
+
     override fun modifierTap(modifiers: Int) =
         send(UsbHidKeyboard.modifierTap(modifiers).map(BluetoothHidReports::keyboard))
 
@@ -102,6 +108,12 @@ class BluetoothHidController(
     override fun release() = send(releaseAll())
 
     override fun click(button: Int) = send(UsbHidMouse.click(button).map(BluetoothHidReports::mouse))
+
+    override fun buttons(mask: Int): Boolean {
+        if (mask !in 0..7) return false
+        heldButtons.set(mask)
+        return send(listOf(BluetoothHidReports.mouse(UsbHidMouse.report(buttons = mask))))
+    }
 
     /** Coalesce pointer input while a report is being sent, instead of queuing unbounded gesture events. */
     override fun move(dx: Int, dy: Int, wheel: Int) {
@@ -122,7 +134,7 @@ class BluetoothHidController(
                     val y = pendingY.getAndUpdate { it - it.coerceIn(-127, 127) }.coerceIn(-127, 127)
                     val wheel = pendingWheel.getAndUpdate { it - it.coerceIn(-127, 127) }.coerceIn(-127, 127)
                     if (x == 0 && y == 0 && wheel == 0) break
-                    val report = BluetoothHidReports.mouse(UsbHidMouse.report(x, y, wheel))
+                    val report = BluetoothHidReports.mouse(UsbHidMouse.report(x, y, wheel, heldButtons.get()))
                     if (!sendSafely(report)) {
                         clearMotion()
                         synchronized(stateLock) {
@@ -151,6 +163,9 @@ class BluetoothHidController(
             generation.get()
         }
         clearMotion()
+        if (reports.any { it.id == BluetoothHidReports.MOUSE_ID && it.data.firstOrNull() == 0.toByte() }) {
+            heldButtons.set(0)
+        }
         scope.launch {
             if (generation.get() != session) return@launch
             var failed = false
@@ -185,6 +200,10 @@ class BluetoothHidController(
         pendingWheel.set(0)
     }
 
+    private fun clearButtons() {
+        heldButtons.set(0)
+    }
+
     private fun events(session: Int) = object : BluetoothHidLink.Events {
         override fun registered() {
             synchronized(stateLock) {
@@ -204,7 +223,7 @@ class BluetoothHidController(
             synchronized(stateLock) {
                 if (generation.get() != session) return
                 when (phase) {
-                    Phase.CONNECTED, Phase.SENDING -> { clearMotion(); mutableState.value = State(Phase.WAITING) }
+                    Phase.CONNECTED, Phase.SENDING -> { clearMotion(); clearButtons(); mutableState.value = State(Phase.WAITING) }
                     Phase.CONNECTING -> mutableState.value = State(Phase.WAITING, error = Reason.CONNECT_FAILED)
                     else -> Unit
                 }
@@ -219,6 +238,7 @@ class BluetoothHidController(
             if (generation.get() != session || phase in listOf(Phase.IDLE, Phase.STOPPING)) return
             generation.incrementAndGet() // Late events and queued sends of this session are now ignored.
             clearMotion()
+            clearButtons()
             mutableState.value = State(Phase.ERROR, error = reason)
         }
         scope.launch { runCatching { link.close() } }
@@ -228,6 +248,7 @@ class BluetoothHidController(
         synchronized(stateLock) {
             generation.incrementAndGet() // Invalidate pending events and queued sends immediately.
             clearMotion()
+            clearButtons()
             mutableState.value = State(Phase.STOPPING)
         }
         scope.launch {

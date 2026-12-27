@@ -30,6 +30,17 @@ object UsbHidKeyboard {
         return listOf(report(key.usage, modifiers), release())
     }
 
+    /** Press and release one HID usage. Usage 0 with modifiers is a modifier-only tap. */
+    fun strokeUsage(usage: Int, modifiers: Int = 0): List<ByteArray> {
+        require(usage in 0..0x65) { "Unsupported key usage." }
+        require(modifiers in 0..ALL_MODIFIERS) { "Unsupported modifier." }
+        if (usage == 0) {
+            require(modifiers != 0) { "Choose a key or a modifier." }
+            return modifierTap(modifiers)
+        }
+        return listOf(report(usage, modifiers), release())
+    }
+
     /** Press and release the modifiers alone, e.g. Super to open a start menu. At least one is required. */
     fun modifierTap(modifiers: Int): List<ByteArray> {
         require(modifiers in 1..ALL_MODIFIERS) { "Choose at least one modifier." }

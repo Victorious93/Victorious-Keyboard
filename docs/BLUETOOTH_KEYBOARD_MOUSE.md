@@ -61,6 +61,10 @@ The manifest has `<meta-data android:name="com.victorious.keyboard.feature.BLUET
 the screen's deep link is `ui://florisboard/settings/bluetooth-keyboard`. VictorLaunch's *PC keyboard & mouse* widget
 opens this screen when the flag is present and the USB screen otherwise.
 
+VictorLaunch can also drive a connected Bluetooth (or USB) link from its home-screen trackpad through
+`com.victorious.keyboard.action.HID_INPUT`, after **Let VictorLaunch control the mouse** is turned on.
+See `docs/HID_INPUT.md`.
+
 ## Code
 
 | File | Role |

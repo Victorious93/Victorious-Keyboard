@@ -150,16 +150,23 @@ object FleetThemeWake {
 }
 
 object FleetThemeAccess {
-    fun trust(packageName: String?, certs: List<String>): FleetThemeTrust {
-        if (packageName.isNullOrBlank()) return FleetThemeTrust.Absent
-        if (packageName != FleetThemeContract.PROVIDER_PACKAGE) return FleetThemeTrust.Untrusted
+    /**
+     * True only when [certs] contains the published VictorLaunch pin. A blank pin, a blank certificate, or the
+     * placeholder `TBD` is not a match. Callers that also check a package name still do that themselves.
+     */
+    fun certificatePinned(certs: List<String>): Boolean {
         val pin = CertDigest.normalize(FleetThemeContract.PROVIDER_CERT_SHA256)
-        if (pin.isEmpty()) return FleetThemeTrust.Untrusted
-        val match = certs.any { cert ->
+        if (pin.isEmpty()) return false
+        return certs.any { cert ->
             val normalized = CertDigest.normalize(cert)
             normalized.isNotEmpty() && normalized == pin
         }
-        return if (match) FleetThemeTrust.Trusted else FleetThemeTrust.Untrusted
+    }
+
+    fun trust(packageName: String?, certs: List<String>): FleetThemeTrust {
+        if (packageName.isNullOrBlank()) return FleetThemeTrust.Absent
+        if (packageName != FleetThemeContract.PROVIDER_PACKAGE) return FleetThemeTrust.Untrusted
+        return if (certificatePinned(certs)) FleetThemeTrust.Trusted else FleetThemeTrust.Untrusted
     }
 
     /**

@@ -18,4 +18,13 @@ interface HidInputSink {
     fun release(): Boolean
     fun click(button: Int): Boolean
     fun move(dx: Int = 0, dy: Int = 0, wheel: Int = 0)
+
+    /** Press and release one HID keyboard usage (USB HID Usage Tables, page 0x07). */
+    fun usage(usage: Int, modifiers: Int = 0): Boolean = false
+
+    /**
+     * Hold or release mouse buttons without a full click. [mask] is the USB button bits (left=1, right=2, middle=4).
+     * Later [move] reports keep those bits until they are cleared.
+     */
+    fun buttons(mask: Int): Boolean = false
 }

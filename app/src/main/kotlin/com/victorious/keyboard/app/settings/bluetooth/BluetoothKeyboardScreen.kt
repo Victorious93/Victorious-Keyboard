@@ -42,16 +42,17 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.victorious.keyboard.R
+import com.victorious.keyboard.app.FlorisPreferenceStore
 import com.victorious.keyboard.app.LocalNavController
 import com.victorious.keyboard.app.Routes
 import com.victorious.keyboard.app.settings.usb.HidInputPanel
 import com.victorious.keyboard.app.settings.usb.HidPanelState
-import com.victorious.keyboard.ime.bthid.AndroidBluetoothHidLink
 import com.victorious.keyboard.ime.bthid.BluetoothHidController
 import com.victorious.keyboard.ime.bthid.BluetoothHidController.Phase
 import com.victorious.keyboard.ime.bthid.BluetoothHidLink.Reason
+import com.victorious.keyboard.ime.hidinput.HidSessions
 import com.victorious.keyboard.lib.compose.FlorisScreen
-import kotlinx.coroutines.Dispatchers
+import dev.patrickgold.jetpref.datastore.model.observeAsState
 import org.florisboard.lib.compose.stringRes
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -61,12 +62,10 @@ fun BluetoothKeyboardScreen() = FlorisScreen {
     previewFieldVisible = false
     val context = LocalContext.current
     val navController = LocalNavController.current
+    val prefs by FlorisPreferenceStore
+    val keepAlive by prefs.fleet.victorLaunchMouse.observeAsState()
     // Creating the controller registers nothing; Bluetooth is only touched after Start is confirmed.
-    val controller = remember {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            BluetoothHidController(AndroidBluetoothHidLink(context), Dispatchers.IO.limitedParallelism(1))
-        } else null
-    }
+    val controller = remember { HidSessions.bluetooth(context) }
     val owner = LocalLifecycleOwner.current
     val panel = remember { HidPanelState() } // Never saved or backed up.
     var confirm by remember { mutableStateOf(false) }
@@ -75,17 +74,17 @@ fun BluetoothKeyboardScreen() = FlorisScreen {
         if (result.values.all { it }) controller?.start() else permissionDenied = true
     }
 
-    DisposableEffect(owner, controller) {
+    DisposableEffect(owner, controller, keepAlive) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_STOP) {
                 panel.clear()
-                controller?.stop()
+                if (keepAlive != true) controller?.stop()
             }
         }
         owner.lifecycle.addObserver(observer)
         onDispose {
             owner.lifecycle.removeObserver(observer)
-            controller?.stop(dispose = true)
+            if (keepAlive != true) controller?.stop()
         }
     }
 

@@ -28,9 +28,11 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.victorious.keyboard.R
-import com.victorious.keyboard.ime.usb.UsbKeyboardController
+import com.victorious.keyboard.app.FlorisPreferenceStore
+import com.victorious.keyboard.ime.hidinput.HidSessions
 import com.victorious.keyboard.ime.usb.UsbKeyboardController.Phase
 import com.victorious.keyboard.lib.compose.FlorisScreen
+import dev.patrickgold.jetpref.datastore.model.observeAsState
 import org.florisboard.lib.compose.stringRes
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -39,8 +41,10 @@ fun UsbKeyboardScreen() = FlorisScreen {
     title = stringRes(R.string.usb_keyboard_title)
     previewFieldVisible = false
     val context = LocalContext.current
-    // Reading a small packaged script is the only startup work; root starts solely after confirmation.
-    val controller = remember { UsbKeyboardController(context.assets.open("usb/keyboard.sh").bufferedReader().use { it.readText() }) }
+    val prefs by FlorisPreferenceStore
+    val keepAlive by prefs.fleet.victorLaunchMouse.observeAsState()
+    // Process-wide so a connected session can stay up for VictorLaunch while that switch is on.
+    val controller = remember { HidSessions.usb(context) }
     val state by controller.state.collectAsState()
     val owner = LocalLifecycleOwner.current
     val panel = remember { HidPanelState() } // Never saved or backed up.
@@ -48,17 +52,17 @@ fun UsbKeyboardScreen() = FlorisScreen {
     val active = state.phase == Phase.ACTIVE
     val running = state.phase in listOf(Phase.STARTING, Phase.ACTIVE, Phase.SENDING, Phase.STOPPING)
 
-    DisposableEffect(owner, controller) {
+    DisposableEffect(owner, controller, keepAlive) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_STOP) {
                 panel.clear()
-                controller.stop()
+                if (keepAlive != true) controller.stop()
             }
         }
         owner.lifecycle.addObserver(observer)
         onDispose {
             owner.lifecycle.removeObserver(observer)
-            controller.stop(dispose = true)
+            if (keepAlive != true) controller.stop()
         }
     }
 

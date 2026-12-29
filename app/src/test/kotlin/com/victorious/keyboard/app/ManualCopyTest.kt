@@ -42,5 +42,6 @@ class ManualCopyTest : FunSpec({
         manual shouldContain "toolbar.json"
         manual shouldContain "VictorLaunch can set the keyboard colors"
         manual shouldContain "Let VictorLaunch control the mouse"
+        manual shouldContain "Match VictorLaunch colors"
     }
 })

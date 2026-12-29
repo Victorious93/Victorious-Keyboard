@@ -84,7 +84,8 @@ Keep this section current: check off or remove items when they ship, and add new
 
 Running dated log. Newest at top. Add an entry every time a feature ships, new code lands, or a PR merges.
 
-- 2026-12-27 — Victorious: HID input service for VictorLaunch (`docs/HID_INPUT.md`, `versionCode` 154). Toggle off by default. Not run on a device. PR opened from `feat/hid-input-service`; not merged.
+- 2026-12-29 — Victorious: fixed Next colors (Theme quick tile) doing nothing while VictorLaunch is installed. Cause: the fleet theme always painted over the keyboard's own colors. New `theme__follow_fleet_theme` switch (Settings → Look → Theme → Match VictorLaunch colors); the tile and Keyboard colors screen turn it off. `FleetThemeRuntime.state` is now the effective state, `raw` is the provider read. `versionCode` 155. JVM-tested (`ThemeQuickActionTest`); not run on a device.
+- 2026-12-27 — Victorious: HID input service for VictorLaunch (`docs/HID_INPUT.md`, `versionCode` 154). Toggle off by default. Not run on a device. Merged (PR #92).
 - 2026-12-27 — Victorious: merged the earlier separate agent files (Claude tasks, ChatGPT tasks, and the shared handoff log) into this single AGENTS.md. The earlier handoff notes are kept below.
 
 ### Earlier handoff notes (from the former shared handoff log)

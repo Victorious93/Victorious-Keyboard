@@ -118,7 +118,7 @@ Drag on the space bar to move the caret. Each character gives a small haptic tic
 Quick tab: Incognito, Learn words, Emoji, Voice input, One-handed, Bottom gap, Next colors, Settings, Screenshot, and Media.
 
 - Voice input switches to a voice keyboard Android already has, if one is installed. This app does not record the microphone itself.
-- Next colors steps through the keyboard color presets.
+- Next colors steps through the keyboard color presets. If VictorLaunch colors were showing, the first tap switches to your own colors, and Settings → Look → Theme → Match VictorLaunch colors turns them back on.
 - Bottom gap cycles the extra space under the keys.
 
 ### Clipboard
@@ -327,7 +327,7 @@ TODO: photograph the default squared black keyboard. `docs/manual/img/theme.txt`
 1. The default day theme and night theme are Victorious Black: near-black background, dark keys, light letters, and slightly rounded corners.
 2. Settings → Look → Theme picks the day theme, the night theme, or a schedule. Victorious Neon, Neon Light, and the older themes stay in the list.
 3. Settings → Look → Keyboard colors recolors Victorious Black, Victorious Neon, and Neon Light: background, key, key text, accent, highlight, and suggestion pills. Presets include Neon, Cyber blue, Matrix, Purple, Red, and Mono. Reset to default restores the preset colors. Another theme is left alone.
-4. The Quick tab tile Next colors steps through those presets.
+4. The Quick tab tile Next colors steps through those presets. While VictorLaunch colors are showing, a tap (or picking colors here) turns Match VictorLaunch colors off so your pick shows.
 5. Settings → Look → Keyboard → Bottom gap lifts the keyboard above the navigation bar. It starts with a small gap. The slider adds more, up to 48 dp.
 6. Settings → Keyboard extensions, Language pack extensions, and Theme extensions list the built-in packs under Victorious names. Their ids start with `com.victorious.keyboard.` (for example `com.victorious.keyboard.themes`). A theme, layout, or language saved under the older `org.florisboard.` id still loads. The Chinese shape pack points at https://github.com/Victorious93/Victorious-Keyboard for more input methods. Settings → About still credits FlorisBoard under the Apache 2.0 licence.
 
@@ -434,7 +434,7 @@ A settings backup is separate from that remote switch. Export keeps themes, layo
 
 File Manager seek, on the same screen, is separate from Hub status. It starts off. The debug build of Victorious File Manager is pinned to its published certificate. The release build has no published certificate yet, so it waits until you tap Approve, and it is never trusted automatically. The keyboard looks for the app when you open this screen. If it is not installed, media keys still work. The link is only for playback. It does not read what you type, the clipboard, or the Vault.
 
-VictorLaunch can set the keyboard colors. The keyboard only reads them. It asks when it starts, and again when VictorLaunch says the theme changed. The same colors show on the keyboard and in Settings. If VictorLaunch is not installed, the theme you already chose stays. If this keyboard is not allowed to read the theme, or the theme is not version 1, the keyboard uses its built-in black theme. The keyboard never sends a theme back. This does not use the internet.
+VictorLaunch can set the keyboard colors. The keyboard only reads them. It asks when it starts, and again when VictorLaunch says the theme changed. The same colors show on the keyboard and in Settings. If VictorLaunch is not installed, the theme you already chose stays. Settings → Look → Theme → Match VictorLaunch colors (on until you change it) decides whether VictorLaunch colors win over yours; tapping Next colors or picking keyboard colors turns it off. If this keyboard is not allowed to read the theme, or the theme is not version 1, the keyboard uses its built-in black theme. The keyboard never sends a theme back. This does not use the internet.
 
 Let VictorLaunch control the mouse is on the same Fleet link screen. It starts off. Turn it on only if you want VictorLaunch's home-screen trackpad to move the PC pointer. First start USB keyboard and mouse, or Bluetooth keyboard and mouse, and wait until that link is connected. Then VictorLaunch can move, click, scroll, type, and press keys on that PC. Only VictorLaunch, signed with its published certificate, is allowed. If the switch is off, nothing is sent. If no USB or Bluetooth link is connected, nothing is sent. This does not use the internet.
 

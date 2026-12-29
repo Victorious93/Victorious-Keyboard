@@ -22,6 +22,7 @@ import androidx.compose.material.icons.filled.BrightnessAuto
 import androidx.compose.material.icons.filled.ColorLens
 import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.LightMode
+import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.WbTwilight
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -34,6 +35,8 @@ import com.victorious.keyboard.app.Routes
 import com.victorious.keyboard.app.enumDisplayEntriesOf
 import com.victorious.keyboard.app.ext.AddonManagementReferenceBox
 import com.victorious.keyboard.app.ext.ExtensionListScreenType
+import com.victorious.keyboard.ime.fleettheme.FleetThemeRuntime
+import com.victorious.keyboard.ime.fleettheme.FleetThemeState
 import com.victorious.keyboard.ime.theme.ThemeManager
 import com.victorious.keyboard.ime.theme.ThemeMode
 import com.victorious.keyboard.lib.compose.FlorisScreen
@@ -44,6 +47,7 @@ import dev.patrickgold.jetpref.datastore.ui.ColorPickerPreference
 import dev.patrickgold.jetpref.datastore.ui.ListPreference
 import dev.patrickgold.jetpref.datastore.ui.LocalTimePickerPreference
 import dev.patrickgold.jetpref.datastore.ui.Preference
+import dev.patrickgold.jetpref.datastore.ui.SwitchPreference
 import dev.patrickgold.jetpref.datastore.ui.isMaterialYou
 import org.florisboard.lib.color.ColorMappings
 import org.florisboard.lib.compose.stringRes
@@ -67,6 +71,17 @@ fun ThemeScreen() = FlorisScreen {
     content {
         val dayThemeId by prefs.theme.dayThemeId.observeAsState()
         val nightThemeId by prefs.theme.nightThemeId.observeAsState()
+        val fleetRaw by FleetThemeRuntime.raw.collectAsState()
+
+        // Only shown while VictorLaunch's theme provider is there; otherwise there is nothing to match.
+        if (fleetRaw !is FleetThemeState.Absent) {
+            SwitchPreference(
+                prefs.theme.followFleetTheme,
+                icon = Icons.Default.Palette,
+                title = stringRes(R.string.pref__theme__follow_fleet__label),
+                summary = stringRes(R.string.pref__theme__follow_fleet__summary),
+            )
+        }
 
         ListPreference(
             prefs.theme.mode,

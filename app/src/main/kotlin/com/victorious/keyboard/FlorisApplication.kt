@@ -47,6 +47,7 @@ import dev.patrickgold.jetpref.datastore.runtime.initAndroid
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import org.florisboard.lib.kotlin.io.deleteContentsRecursively
 import org.florisboard.lib.kotlin.tryOrNull
@@ -124,6 +125,13 @@ class FlorisApplication : Application() {
         customSuggestions.value
         slashCommands.value
         fleetHub.value.start()
+        scope.launch {
+            preferenceStoreLoaded.first { it }
+            val prefs by FlorisPreferenceStore
+            prefs.theme.followFleetTheme.asFlow().collect { follow ->
+                com.victorious.keyboard.ime.fleettheme.FleetThemeRuntime.setFollow(follow)
+            }
+        }
         try {
             fleetTheme.value.start()
         } catch (_: Exception) {

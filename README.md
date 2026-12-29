@@ -44,6 +44,10 @@ Open **Settings → Tools → USB keyboard and mouse** to type on your PC and us
 
 VictorLaunch can drive that same USB or Bluetooth link from its home-screen trackpad. Turn on **Settings → Tools → Fleet link → Let VictorLaunch control the mouse** (off by default). Only VictorLaunch with the pinned certificate is allowed. See [HID input](docs/HID_INPUT.md).
 
+## Keyboard colors and VictorLaunch
+
+The **Next colors** tile on the Quick tab steps through the color presets, and **Settings → Look → Keyboard colors** picks your own. When VictorLaunch is installed it can share its colors with the keyboard. **Settings → Look → Theme → Match VictorLaunch colors** (shown only when VictorLaunch is there, on by default) decides whose colors win; tapping Next colors or picking colors turns it off so your pick shows. See [Fleet theme](docs/FLEET.md#fleet-theme).
+
 ## Features
 
 Status key: ✅ **tested** (JVM unit tests) · 🟦 **built, not run** on a device · 🔹 **inherited** from FlorisBoard · ⬜ **planned**

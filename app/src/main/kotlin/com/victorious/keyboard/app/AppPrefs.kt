@@ -998,6 +998,14 @@ abstract class FlorisPreferenceModel : PreferenceModel() {
             key = "theme__keyboard_colors",
             default = KeyboardPaletteCodec.encode(KeyboardPalettes.Black),
         )
+        /**
+         * When true and VictorLaunch publishes a fleet theme, its colors are shown instead of this keyboard's own.
+         * Turned off by the Theme quick button and the Keyboard colors screen, so the person's pick shows.
+         */
+        val followFleetTheme = boolean(
+            key = "theme__follow_fleet_theme",
+            default = true,
+        )
         val sunriseTime = localTime(
             key = "theme__sunrise_time",
             default = LocalTime(6, 0),

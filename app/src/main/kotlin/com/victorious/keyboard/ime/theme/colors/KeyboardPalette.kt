@@ -146,6 +146,14 @@ object KeyboardPalettes {
     )
 
     fun byId(id: String): KeyboardPalette? = presets.firstOrNull { it.id == id }?.palette
+
+    /**
+     * The preset after [current], wrapping at the end. Custom colors (not a preset) move to the first preset.
+     */
+    fun next(current: KeyboardPalette): KeyboardPalette {
+        val index = presets.indexOfFirst { it.palette == current }
+        return presets[(index + 1) % presets.size].palette
+    }
 }
 
 /**

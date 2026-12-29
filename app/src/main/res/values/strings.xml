@@ -1860,6 +1860,10 @@
     <string name="tools__action__one_hand">One-handed</string>
     <string name="tools__action__bottom_gap">Bottom gap</string>
     <string name="tools__action__theme">Next colors</string>
+    <string name="tools__theme__fleet_off">Using your own keyboard colors now. To match VictorLaunch again, go to Settings → Look → Theme.</string>
+    <string name="tools__theme__colors_hidden">Keyboard colors show on Victorious Black, Neon, and Neon Light. Pick one in Settings → Look → Theme.</string>
+    <string name="pref__theme__follow_fleet__label">Match VictorLaunch colors</string>
+    <string name="pref__theme__follow_fleet__summary">When VictorLaunch is installed, use its colors instead of your own. Tapping Next colors turns this off.</string>
     <string name="tools__action__settings">Settings</string>
     <string name="tools__action__screenshot">Screenshot</string>
     <string name="tools__action__media">Media</string>

@@ -237,6 +237,7 @@ VictorLaunch is the only writer. This keyboard reads the current theme and never
 | Apply | `palette.background`, `surface`, `primary`, `secondary`, `onBackground`, `muted`, `danger`, `stale`, and `tile` on the keyboard and in Settings. `iconStyle` is ignored. |
 | Not pinned | `SecurityException`, a package other than `com.victorious.launch`, or a certificate that is not the pin above: the built-in black squared theme. The stored theme preference is not overwritten. |
 | Not installed | The provider is missing: the person's own theme stays. |
+| Opt out | `theme__follow_fleet_theme` (Settings → Look → Theme → Match VictorLaunch colors, default on). Off: the keyboard and Settings use the person's own theme whatever the provider says. The Next colors quick tile and the Keyboard colors screen turn it off, because before that the person's pick was hidden under the fleet colors. |
 | Colors | `#RRGGBB` or `#AARRGGBB`. A bad hex, or a missing palette color, rejects the row. No color is invented. |
 
 The keyboard checks the provider package and the signing certificate before it trusts a row. The check uses the published pin above. A blank certificate or the placeholder `TBD` does not match. Unknown columns and unknown JSON keys are ignored. The theme is kept in memory only.

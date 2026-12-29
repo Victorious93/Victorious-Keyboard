@@ -96,7 +96,11 @@ fun KeyboardColorsScreen() = FlorisScreen {
         }
         fun save(next: KeyboardPalette) {
             palette = next
-            scope.launch { prefs.theme.keyboardColors.set(KeyboardPaletteCodec.encode(next)) }
+            scope.launch {
+                // Picking colors here means "show mine": stop VictorLaunch's colors painting over them.
+                if (prefs.theme.followFleetTheme.get()) prefs.theme.followFleetTheme.set(false)
+                prefs.theme.keyboardColors.set(KeyboardPaletteCodec.encode(next))
+            }
         }
 
         Text(

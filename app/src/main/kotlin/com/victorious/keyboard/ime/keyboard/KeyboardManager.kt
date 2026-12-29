@@ -152,7 +152,6 @@ import com.victorious.keyboard.ime.clipboard.history.ClipCategory
 import com.victorious.keyboard.ime.clipboard.lanes.ClipLane
 import com.victorious.keyboard.ime.clipboard.vault.parseTagColumn
 import com.victorious.keyboard.ime.theme.colors.KeyboardPaletteCodec
-import com.victorious.keyboard.ime.theme.colors.KeyboardPalettes
 import com.victorious.keyboard.ime.toolbar.ShellHistoryPolicy
 import com.victorious.keyboard.ime.toolbar.TextToolPlace
 import com.victorious.keyboard.ime.toolbar.TextToolWrite
@@ -1863,11 +1862,25 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
             }
             ToolbarActionId.ONE_HAND -> inputEventDispatcher.sendDownUp(TextKeyData.TOGGLE_COMPACT_LAYOUT)
             ToolbarActionId.THEME -> scope.launch {
-                val current = KeyboardPaletteCodec.decode(prefs.theme.keyboardColors.get())
-                val presets = KeyboardPalettes.presets
-                val index = presets.indexOfFirst { it.palette == current }
-                val next = presets[(if (index < 0) 0 else index + 1) % presets.size]
-                prefs.theme.keyboardColors.set(KeyboardPaletteCodec.encode(next.palette))
+                val result = com.victorious.keyboard.ime.theme.colors.ThemeQuickAction.tap(
+                    fleet = com.victorious.keyboard.ime.fleettheme.FleetThemeRuntime.raw.value,
+                    followFleet = prefs.theme.followFleetTheme.get(),
+                    current = KeyboardPaletteCodec.decode(prefs.theme.keyboardColors.get()),
+                    ownThemeIds = listOf(
+                        prefs.theme.dayThemeId.get().componentId,
+                        prefs.theme.nightThemeId.get().componentId,
+                    ),
+                )
+                if (result.stopFollowingFleet) {
+                    // VictorLaunch's colors were painted over the keyboard's own; a tap means "show mine".
+                    prefs.theme.followFleetTheme.set(false)
+                    com.victorious.keyboard.ime.fleettheme.FleetThemeRuntime.setFollow(false)
+                }
+                prefs.theme.keyboardColors.set(KeyboardPaletteCodec.encode(result.next))
+                when {
+                    result.colorsHiddenByTheme -> appContext.showLongToast(R.string.tools__theme__colors_hidden)
+                    result.stopFollowingFleet -> appContext.showLongToast(R.string.tools__theme__fleet_off)
+                }
             }
             ToolbarActionId.VOICE -> FlorisImeService.switchToVoiceInputMethod()
             // Opens a visible screen; the keyboard window itself never records or streams anything.

@@ -14,7 +14,8 @@ asks for the **Nearby devices** permission (Android 12 and newer). Then:
 
 Once it shows **Connected to: …**, the same panel as the USB mode works: touchpad (slide to move, tap for left click,
 long-press for right click), scroll strip, click and scroll buttons, a text draft sent with **Send text**, special keys,
-Ctrl/Shift/Alt/Super, shortcuts and modifier taps. Use the **US English** keyboard layout on the device you control.
+Ctrl/Shift/Alt/Super, shortcuts and modifier taps. A touch that starts on the touchpad or scroll strip stays
+there, so the page never scrolls under it; before you connect, the pad says so and sends nothing. Use the **US English** keyboard layout on the device you control.
 Text rules are the USB mode's: US ASCII letters, numbers, punctuation, tabs and newlines, up to 256 characters, and a
 draft with any unsupported character is not sent at all. See `docs/USB_KEYBOARD_MOUSE.md` for the panel itself.
 

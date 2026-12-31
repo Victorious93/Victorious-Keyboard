@@ -30,7 +30,7 @@
     <string name="usb_keyboard_modifier_tap">Tap modifiers</string>
     <string name="usb_keyboard_touchpad">Touchpad</string>
     <string name="usb_keyboard_touchpad_waiting">Touchpad · connect to a computer first</string>
-    <string name="usb_keyboard_touchpad_help">Slide one finger to move the PC pointer. Tap to left-click; long-press to right-click. Drag along the scroll strip to scroll (drag up scrolls up). A touch that starts on the touchpad or the scroll strip stays there, so the page doesn't scroll. Drag-and-drop and multi-finger gestures are not supported. The buttons below also work.</string>
+    <string name="usb_keyboard_touchpad_help">Slide one finger to move the PC pointer. Tap to left-click; long-press to right-click. Drag along the scroll strip to scroll (drag up scrolls up). A touch that starts on the touchpad or the scroll strip stays there, so the page does not scroll. Drag-and-drop and multi-finger gestures are not supported. The buttons below also work.</string>
     <string name="usb_keyboard_left_click">Left click</string>
     <string name="usb_keyboard_right_click">Right click</string>
     <string name="usb_keyboard_middle_click">Middle click</string>

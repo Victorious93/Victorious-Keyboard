@@ -21,7 +21,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.staticCompositionLocalOf
+import kotlinx.coroutines.delay
 import androidx.compose.ui.platform.AbstractComposeView
 import androidx.compose.ui.unit.LayoutDirection
 import com.victorious.keyboard.FlorisImeService
@@ -69,11 +71,14 @@ class ImeRootView(val ims: FlorisImeService) : AbstractComposeView(ims) {
                 appName = R.string.app_name,
                 forceLayoutDirection = LayoutDirection.Ltr,
             ) {
-                // Draw nothing until the selected theme is loaded. The built-in fallback theme is the gray
-                // upstream style; showing it first made it flash under, then get replaced by, the real one.
+                // Avoid flashing the fallback on normal starts, but never wait indefinitely for the index.
                 val themeManager by ims.themeManager()
                 val themeSettled by themeManager.isSettled.collectAsState()
-                if (themeSettled) {
+                val ready by produceState(initialValue = themeSettled, key1 = themeSettled) {
+                    if (!themeSettled) delay(750L)
+                    value = true
+                }
+                if (themeSettled || ready) {
                     FlorisImeTheme {
                         ImeRootWindow()
                     }

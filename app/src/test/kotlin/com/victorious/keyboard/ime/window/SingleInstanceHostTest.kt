@@ -52,6 +52,24 @@ class SingleInstanceHostTest : FunSpec({
         w.host.createdCount shouldBe 2
     }
 
+    test("an old hierarchy can still own the root after the content window changes") {
+        val old = mutableListOf<Any>()
+        var content = old
+        val host = SingleInstanceHost(
+            create = { Any() },
+            isAttached = { it in content },
+            attach = { content += it },
+            detach = { old.remove(it); content.remove(it) },
+        )
+        val first = host.ensureInstalled()
+        content = mutableListOf()
+        val replacement = host.ensureInstalled()
+        (replacement === first) shouldBe false
+        old.size shouldBe 0
+        repeat(10) { host.ensureInstalled() }
+        content shouldBe listOf(replacement)
+    }
+
     test("release removes the root and a later request installs a fresh single one") {
         val w = FakeWindow()
         w.host.ensureInstalled()

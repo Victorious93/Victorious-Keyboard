@@ -46,6 +46,8 @@ Handoff: when a ChatGPT draft needs hardening, tests, or review, add it as a Cla
 
 ## Roadmap / Status
 
+- Build 157 visibility recovery implemented. Device check pending. Switch between two apps with editable fields, rotate, dismiss and reopen, then verify one usable keyboard and the selected colors after a cold start.
+
 ### Open tasks (from the previous AGENTS.md)
 
 Concrete work an agent can pick up. Re-check the default branch, open pull requests, and these sources before starting, because another agent may already be on the item.
@@ -84,6 +86,7 @@ Keep this section current: check off or remove items when they ship, and add new
 
 Running dated log. Newest at top. Add an entry every time a feature ships, new code lands, or a PR merges.
 
+- 2026-12-31 — Victorious / Fleet Guide — Build 157 checks window ownership on editor changes and limits the initial theme wait to 750 ms. Added a stale-parent regression case. The reported failure still needs device confirmation.
 - 2026-12-30 — Victorious: fixed the Bluetooth and USB touchpad scrolling the page instead of moving the pointer (owner report: "it's constantly moving my screen up and down and I can't even use the trackpad"). Cause: the pad left its touches to the scrolling Settings page until it was connected and its own drag had started. Now every touch that starts on the touchpad or the scroll strip is consumed from the first down, connected or not (`TouchpadGesture`, `ScrollStripGesture`); the pad is taller (220 dp) and says to connect first while nothing is connected. `versionCode` 156. Logic checked on the JVM; `TouchpadGestureTest` runs in CI; not run on a device.
 - 2026-12-29 — Victorious: fixed Next colors (Theme quick tile) doing nothing while VictorLaunch is installed. Cause: the fleet theme always painted over the keyboard's own colors. New `theme__follow_fleet_theme` switch (Settings → Look → Theme → Match VictorLaunch colors); the tile and Keyboard colors screen turn it off. `FleetThemeRuntime.state` is now the effective state, `raw` is the provider read. `versionCode` 155. JVM-tested (`ThemeQuickActionTest`); not run on a device.
 - 2026-12-27 — Victorious: HID input service for VictorLaunch (`docs/HID_INPUT.md`, `versionCode` 154). Toggle off by default. Not run on a device. Merged (PR #92).

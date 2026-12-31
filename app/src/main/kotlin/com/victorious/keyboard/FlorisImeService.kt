@@ -350,7 +350,10 @@ open class FlorisImeService : LifecycleInputMethodService() {
      */
     private val rootHost = SingleInstanceHost(
         create = { ImeRootView(this) },
-        isAttached = { it.parent != null },
+        isAttached = { root ->
+            // A detached content hierarchy can still be the root's parent.
+            root.parent != null && root.parent === window.window!!.findViewById<ViewGroup>(android.R.id.content)
+        },
         attach = { root ->
             window.window!!.findViewById<ViewGroup>(android.R.id.content).addView(root)
         },
@@ -412,6 +415,11 @@ open class FlorisImeService : LifecycleInputMethodService() {
     override fun onStartInputView(info: EditorInfo?, restarting: Boolean) {
         flogInfo { "restarting=$restarting info=${info?.debugSummarize()}" }
         super.onStartInputView(info, restarting)
+        // An editor handoff can reuse the input view without another onCreateInputView.
+        if (rootHost.current != null) {
+            super.installViewTreeOwners()
+            rootHost.ensureInstalled()
+        }
         if (info == null) return
         val editorInfo = FlorisEditorInfo.wrap(info)
         activeState.batchEdit {

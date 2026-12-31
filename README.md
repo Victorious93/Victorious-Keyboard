@@ -34,6 +34,10 @@ Victorious Keyboard is a modified distribution of [FlorisBoard](https://github.c
 
 It is not affiliated with or endorsed by the FlorisBoard project. The repository retains upstream's full Git history so per-file authorship is preserved. Privacy default: **normal typing stays on the device**; USB mode sends only explicit input to the attached PC — no analytics or ads. Network access is limited to the opt-in pack update check.
 
+## Keyboard visibility
+
+When switching editors, the keyboard checks that its view belongs to the current Android window. If theme startup stalls for 750 ms, the keys can appear with fallback colors until the selected theme loads. Physical keyboard preferences still apply.
+
 ## Bluetooth keyboard and mouse
 
 Open **Settings → Tools → Bluetooth keyboard and mouse** to use the phone as a Bluetooth keyboard and touchpad for a PC or another phone, with no root and no cable (Android 9+, where the phone maker kept Android's HID device profile on). Same panel as the USB mode; a touch that starts on the touchpad or scroll strip stays there, so the page doesn't scroll under your finger. **Experimental; not tested on a phone.** See [setup and limits](docs/BLUETOOTH_KEYBOARD_MOUSE.md).

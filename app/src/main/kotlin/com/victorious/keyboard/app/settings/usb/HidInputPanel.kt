@@ -3,9 +3,9 @@
  */
 package com.victorious.keyboard.app.settings.usb
 
-import androidx.compose.foundation.gestures.detectDragGestures
-import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.gestures.detectVerticalDragGestures
+import android.os.SystemClock
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -24,6 +24,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
+import androidx.compose.runtime.State
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -35,10 +37,12 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import com.victorious.keyboard.R
 import com.victorious.keyboard.ime.usb.HidInputSink
+import com.victorious.keyboard.ime.usb.ScrollStripGesture
+import com.victorious.keyboard.ime.usb.TouchpadGesture
+import com.victorious.keyboard.ime.usb.TouchpadOutput
 import com.victorious.keyboard.ime.usb.UsbHidKeyboard
 import com.victorious.keyboard.ime.usb.UsbHidMouse
 import com.victorious.keyboard.ime.usb.UsbKey
-import kotlin.math.roundToInt
 import org.florisboard.lib.compose.stringRes
 
 /** The draft, shortcut key and modifiers of the panel. Memory only: never saved or backed up. */
@@ -65,44 +69,20 @@ class HidPanelState {
 @Composable
 fun HidInputPanel(active: Boolean, sink: HidInputSink, panel: HidPanelState) {
     val scrollStep = with(LocalDensity.current) { 24.dp.toPx() }
+    // Read at each touch, so connecting or disconnecting never restarts a touch in progress.
+    val live = rememberUpdatedState(active)
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(stringRes(R.string.usb_keyboard_touchpad_help))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Surface(modifier = Modifier.weight(1f), color = MaterialTheme.colorScheme.surfaceVariant, shape = MaterialTheme.shapes.medium) {
-                Box(Modifier.fillMaxWidth().height(180.dp)
-                    .pointerInput(active) {
-                        if (active) detectTapGestures(
-                            onTap = { sink.click(UsbHidMouse.LEFT) },
-                            onLongPress = { sink.click(UsbHidMouse.RIGHT) },
-                        )
-                    }
-                    .pointerInput(active) {
-                        var remainderX = 0f
-                        var remainderY = 0f
-                        if (active) detectDragGestures(onDrag = { change, amount ->
-                            change.consume()
-                            remainderX += amount.x * 1.5f
-                            remainderY += amount.y * 1.5f
-                            val x = remainderX.roundToInt()
-                            val y = remainderY.roundToInt()
-                            remainderX -= x
-                            remainderY -= y
-                            sink.move(x, y)
-                        })
-                    }, contentAlignment = Alignment.Center) {
-                    Text(stringRes(R.string.usb_keyboard_touchpad))
+                Box(Modifier.fillMaxWidth().height(220.dp).touchpadInput(live, sink), contentAlignment = Alignment.Center) {
+                    Text(stringRes(if (active) R.string.usb_keyboard_touchpad else R.string.usb_keyboard_touchpad_waiting))
                 }
             }
             Surface(color = MaterialTheme.colorScheme.secondaryContainer, shape = MaterialTheme.shapes.medium) {
-                Box(Modifier.width(64.dp).height(180.dp).pointerInput(active, scrollStep) {
-                    var remainder = 0f
-                    if (active) detectVerticalDragGestures(onVerticalDrag = { change, amount ->
-                        change.consume()
-                        remainder -= amount / scrollStep
-                        val steps = remainder.toInt()
-                        if (steps != 0) { remainder -= steps; sink.move(wheel = steps) }
-                    })
-                }, contentAlignment = Alignment.Center) { Text(stringRes(R.string.usb_keyboard_scroll)) }
+                Box(Modifier.width(64.dp).height(220.dp).scrollStripInput(live, sink, scrollStep), contentAlignment = Alignment.Center) {
+                    Text(stringRes(R.string.usb_keyboard_scroll))
+                }
             }
         }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -175,3 +155,61 @@ fun HidInputPanel(active: Boolean, sink: HidInputSink, panel: HidPanelState) {
         }
     }
 }
+
+/**
+ * Every touch that starts on the touchpad belongs to it: the down and each move are consumed at
+ * once, before the scrolling page can see them, and also while nothing is connected, so the page
+ * never scrolls under the finger. Moves and clicks are sent only while [active] is true.
+ */
+private fun Modifier.touchpadInput(active: State<Boolean>, sink: HidInputSink): Modifier =
+    pointerInput(sink) {
+        val longPressMs = viewConfiguration.longPressTimeoutMillis
+        awaitEachGesture {
+            val down = awaitFirstDown(requireUnconsumed = false)
+            down.consume()
+            val gesture = TouchpadGesture(slopPx = viewConfiguration.touchSlop, longPressMs = longPressMs)
+            gesture.down(down.position.x, down.position.y, down.uptimeMillis)
+            fun send(out: TouchpadOutput?) {
+                if (out == null || !active.value) return
+                when (out) {
+                    is TouchpadOutput.Move -> sink.move(out.dx, out.dy)
+                    is TouchpadOutput.Click -> sink.click(out.button)
+                }
+            }
+            while (true) {
+                // Wake now and then while the finger is still, so a hold becomes a right click.
+                val event = withTimeoutOrNull(50) { awaitPointerEvent() }
+                if (event == null) {
+                    send(gesture.hold(SystemClock.uptimeMillis()))
+                    continue
+                }
+                val finger = event.changes.firstOrNull { it.id == down.id }
+                event.changes.forEach { it.consume() }
+                if (finger == null || !finger.pressed) {
+                    if (finger == null) gesture.cancel() else send(gesture.up())
+                    break
+                }
+                send(gesture.move(finger.position.x, finger.position.y))
+            }
+        }
+    }
+
+/** Same rule for the scroll strip: its touches never reach the page. */
+private fun Modifier.scrollStripInput(active: State<Boolean>, sink: HidInputSink, stepPx: Float): Modifier =
+    pointerInput(sink, stepPx) {
+        awaitEachGesture {
+            val down = awaitFirstDown(requireUnconsumed = false)
+            down.consume()
+            val strip = ScrollStripGesture(stepPx)
+            var lastY = down.position.y
+            while (true) {
+                val event = awaitPointerEvent()
+                val finger = event.changes.firstOrNull { it.id == down.id }
+                event.changes.forEach { it.consume() }
+                if (finger == null || !finger.pressed) break
+                val steps = strip.move(finger.position.y - lastY)
+                lastY = finger.position.y
+                if (steps != 0 && active.value) sink.move(wheel = steps)
+            }
+        }
+    }
